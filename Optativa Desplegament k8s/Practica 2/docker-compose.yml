@@ -1,0 +1,38 @@
+# Pràctica 2 - Docker Compose: MySQL + PHP/Apache sense Dockerfile
+
+networks:
+  xarxa_p2:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16
+
+services:
+  db:
+    image: mysql
+    container_name: p2-mysql
+    # Executa bd2.sql cada cop que arrenca el servidor (crea usuaris, BD i taula)
+    command: --init-file /data/application/bd2.sql
+    environment:
+      MYSQL_ROOT_PASSWORD: pepito
+    volumes:
+      - ./laMevaBD:/var/lib/mysql
+      - ./bd2.sql:/data/application/bd2.sql
+    networks:
+      xarxa_p2:
+        ipv4_address: 172.20.0.2
+
+  web:
+    image: php:7-apache
+    container_name: p2-web
+    depends_on:
+      - db
+    ports:
+      - "8888:80"
+    volumes:
+      - ./web:/var/www/html
+    # Instal·la mysqli i deixa Apache en primer pla perquè el contenidor no acabi
+    command: bash -c "docker-php-ext-install mysqli && docker-php-ext-enable mysqli && apache2-foreground"
+    networks:
+      xarxa_p2:
+        ipv4_address: 172.20.0.3
