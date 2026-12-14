@@ -1,9 +1,9 @@
 services:
   web:
-    image: php:8.2-apache
+    build: .
     container_name: Dev_web_servidor
     ports:
-      - "8080:80"
+      - "8081:80"
     volumes:
       - .:/var/www/html
     depends_on:

@@ -1,0 +1,103 @@
+:root {
+    --app-primary: #0d6efd;
+    --app-primary-dark: #0a58ca;
+    --app-bg: #f4f6fb;
+    --app-footer-bg: #212529;
+    --app-footer-text: #adb5bd;
+    --app-radius: 0.75rem;
+    --app-transition: 0.25s ease;
+}
+
+body {
+    background-color: var(--app-bg);
+}
+
+.app-navbar {
+    background: linear-gradient(90deg, var(--app-primary), var(--app-primary-dark));
+}
+
+.app-navbar .nav-link {
+    transition: color var(--app-transition), transform var(--app-transition);
+}
+
+.app-navbar .nav-link:hover {
+    transform: translateY(-1px);
+}
+
+.app-footer {
+    background-color: var(--app-footer-bg);
+    color: var(--app-footer-text);
+}
+
+.card {
+    border-radius: var(--app-radius);
+    overflow: hidden;
+}
+
+.hero-icon {
+    font-size: 3rem;
+    color: var(--app-primary);
+}
+
+.feature-card {
+    transition: transform var(--app-transition), box-shadow var(--app-transition);
+}
+
+.feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0.5rem 1rem rgba(13, 110, 253, 0.15);
+}
+
+.task-row {
+    transition: background-color var(--app-transition);
+}
+
+.btn {
+    transition: transform var(--app-transition), box-shadow var(--app-transition);
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+.empty-state {
+    border: 2px dashed #ced4da;
+    background-color: #fff;
+}
+
+.fade-in {
+    animation: fadeInUp 0.4s ease both;
+}
+
+.flash-message {
+    animation: slideDown 0.35s ease both;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fade-in,
+    .flash-message {
+        animation: none;
+    }
+}
